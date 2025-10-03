@@ -15,6 +15,8 @@ import {
     AlertTriangle
 } from 'lucide-react';
 import './Dashboard.css';
+//import Calendar from './Calendar';
+import DraggableCalendar from './DraggableCalendar';
 
 const Dashboard = () => {
     // ===== MOCK DATA =====
@@ -217,58 +219,63 @@ const Dashboard = () => {
 
             {/* Sidebar */}
             <aside className={`sidebar ${sidebarOpen ? 'active' : ''}`}>
-                <div className="user-profile">
-                    <div className="avatar">
-                        {currentUser.username.charAt(0).toUpperCase()}
-                    </div>
-                    <div className="user-info">
-                        <div className="user-name">{currentUser.username}</div>
-                        <div className="user-role">Administrator</div>
-                    </div>
+                <div className="logo-section">
+                    <div className="avatar">I</div>
+                    <h1>InvTrack</h1>
                 </div>
 
-                <div className="logo">
-                    <h1>
-                        Inv<span className="text-emerald">Track</span>
-                    </h1>
-                </div>
+                <nav className="nav-section">
+                    <div className="nav-group">
+                        <div className="nav-group-title">Main Menu</div>
+                        <button
+                            className={`nav-link ${activePage === 'dashboard' ? 'active' : ''}`}
+                            onClick={() => {
+                                setActivePage('dashboard');
+                                setSidebarOpen(false);
+                            }}
+                        >
+                            <Box size={20} />
+                            <span>Dashboard</span>
+                        </button>
+                        <button
+                            className={`nav-link ${activePage === 'categories' ? 'active' : ''}`}
+                            onClick={() => {
+                                setActivePage('categories');
+                                setSidebarOpen(false);
+                            }}
+                        >
+                            <Tag size={20} />
+                            <span>Categories</span>
+                        </button>
+                    </div>
 
-                <nav className="main-nav">
-                    <button
-                        className={`nav-link ${activePage === 'dashboard' ? 'active' : ''}`}
-                        onClick={() => {
-                            setActivePage('dashboard');
-                            setSidebarOpen(false);
-                        }}
-                    >
-                        <Box size={20} />
-                        <span>Dashboard</span>
-                    </button>
-                    <button
-                        className={`nav-link ${activePage === 'categories' ? 'active' : ''}`}
-                        onClick={() => {
-                            setActivePage('categories');
-                            setSidebarOpen(false);
-                        }}
-                    >
-                        <Tag size={20} />
-                        <span>Categories</span>
-                    </button>
-                    <button
-                        className={`nav-link ${activePage === 'history' ? 'active' : ''}`}
-                        onClick={() => {
-                            setActivePage('history');
-                            setSidebarOpen(false);
-                        }}
-                    >
-                        <Clock size={20} />
-                        <span>History</span>
-                    </button>
+                    <div className="nav-group">
+                        <div className="nav-group-title">Reports</div>
+                        <button
+                            className={`nav-link ${activePage === 'history' ? 'active' : ''}`}
+                            onClick={() => {
+                                setActivePage('history');
+                                setSidebarOpen(false);
+                            }}
+                        >
+                            <Clock size={20} />
+                            <span>History</span>
+                        </button>
+                    </div>
                 </nav>
 
-                <div className="sidebar-footer">
-                    <button className="logout-btn" onClick={handleLogout}>
-                        <LogOut size={20} />
+                <div className="profile-section">
+                    <div className="profile-info">
+                        <div className="avatar">
+                            {currentUser.username.charAt(0).toUpperCase()}
+                        </div>
+                        <div className="user-details">
+                            <h3>{currentUser.username}</h3>
+                            <p>Administrator</p>
+                        </div>
+                    </div>
+                    <button className="logout-button" onClick={handleLogout}>
+                        <LogOut size={18} />
                         <span>Log Out</span>
                     </button>
                 </div>
@@ -277,61 +284,89 @@ const Dashboard = () => {
             {/* Main Content */}
             <main className={`main-content ${sidebarOpen ? 'shifted' : ''}`}>
                 {activePage === 'dashboard' && (
-                    <div className="max-w-7xl mx-auto p-4">
+                    <div className="max-w-7xl mx-auto">
                         {/* Header */}
-                        <div className="page-header">
+                        <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 p-4 mb-6">
                             <div>
                                 <h1 className="text-3xl font-bold">Inventory Dashboard</h1>
                                 <p className="text-lg mt-2">Monitor stock levels and manage your assets.</p>
                             </div>
-                            <button className="btn btn-primary" onClick={() => openModal('addItem')}>
-                                <Plus size={20} />
-                                Add Item
-                            </button>
-                        </div>
+                        </header>
+                        <DraggableCalendar />
 
                         {/* Stats */}
                         <div className="stats-grid">
-                            <StatCard icon={<Box size={32} />} value={stats.totalItems} label="Total Items" color="emerald" />
-                            <StatCard icon={<Tag size={32} />} value={stats.totalCategories} label="Categories" color="blue" />
-                            <StatCard icon={<Plus size={32} />} value={stats.totalRefills} label="Refills" color="green" />
-                            <StatCard icon={<Box size={32} />} value={stats.totalWithdrawals} label="Withdrawals" color="red" />
-                        </div>
-
-                        {/* Filters */}
-                        <div className="filters">
-                            <div className="filter-row">
-                                <div className="search-box">
-                                    <Search size={20} className="search-icon" />
-                                    <input
-                                        type="text"
-                                        placeholder="Search items..."
-                                        value={searchTerm}
-                                        onChange={(e) => setSearchTerm(e.target.value)}
-                                    />
+                            <div className="stat-card bg-gradient-to-br from-blue-500/10 to-blue-600/10 border border-blue-500/20">
+                                <div className="stat-icon bg-blue-500/10 text-blue-600">
+                                    <Box size={24} />
                                 </div>
-                                <div className="filter-actions">
-                                    <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}>
-                                        <option value="0">All Categories</option>
-                                        {categories.map(cat => (
-                                            <option key={cat._id} value={cat._id}>{cat.name}</option>
-                                        ))}
-                                    </select>
-                                    {lowStockItems.length > 0 && (
-                                        <button className="btn btn-outline-danger relative" onClick={() => openModal('lowStockModal')}>
-                                            <Bell size={20} />
-                                            <span className="notification-badge">{lowStockItems.length}</span>
-                                        </button>
-                                    )}
+                                <p className="stat-value">{stats.totalItems}</p>
+                                <p className="stat-label">Total Items</p>
+                            </div>
+                            <div className="stat-card bg-gradient-to-br from-green-500/10 to-green-600/10 border border-green-500/20">
+                                <div className="stat-icon bg-green-500/10 text-green-600">
+                                    <Tag size={24} />
                                 </div>
+                                <p className="stat-value">{stats.totalCategories}</p>
+                                <p className="stat-label">Categories</p>
+                            </div>
+                            <div className="stat-card bg-gradient-to-br from-purple-500/10 to-purple-600/10 border border-purple-500/20">
+                                <div className="stat-icon bg-purple-500/10 text-purple-600">
+                                    <Plus size={24} />
+                                </div>
+                                <p className="stat-value">{stats.totalRefills}</p>
+                                <p className="stat-label">Total Refills</p>
+                            </div>
+                            <div className="stat-card bg-gradient-to-br from-orange-500/10 to-orange-600/10 border border-orange-500/20">
+                                <div className="stat-icon bg-orange-500/10 text-orange-600">
+                                    <Box size={24} />
+                                </div>
+                                <p className="stat-value">{stats.totalWithdrawals}</p>
+                                <p className="stat-label">Withdrawals</p>
                             </div>
                         </div>
 
-                        {/* Table */}
-                        <div className="table-card">
-                            <div className="table-header">
-                                <h2>Inventory Items</h2>
-                                <span>Showing {filteredItems.length} items</span>
+                        {/* Filters */}
+                        <div className="search-filters-container">
+                            <div className="search-box-wrapper">
+                                <Search size={20} className="search-icon" />
+                                <input
+                                    type="text"
+                                    placeholder="Search items..."
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    className="search-input-modern"
+                                />
+                            </div>
+                            <div className="filter-actions-modern">
+                                <select 
+                                    value={categoryFilter} 
+                                    onChange={(e) => setCategoryFilter(e.target.value)}
+                                    className="modern-select"
+                                >
+                                    <option value="0">All Categories</option>
+                                    {categories.map(cat => (
+                                        <option key={cat._id} value={cat._id}>{cat.name}</option>
+                                    ))}
+                                </select>
+                                {lowStockItems.length > 0 && (
+                                    <button className="alert-button-modern" onClick={() => openModal('lowStockModal')}>
+                                        <Bell size={20} />
+                                        <span className="notification-badge-modern">{lowStockItems.length}</span>
+                                    </button>
+                                )}
+                                <button className="add-button-modern" onClick={() => openModal('addItem')}>
+                                    <Plus size={20} />
+                                    <span>Add Item</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Table Card */}
+                        <div className="modern-table-card">
+                            <div className="modern-table-header">
+                                <h2 className="text-xl font-semibold">Inventory Items</h2>
+                                <span className="text-sm text-gray-500">Showing {filteredItems.length} items</span>
                             </div>
                             {filteredItems.length === 0 ? (
                                 <div className="empty-state">
@@ -621,6 +656,7 @@ const Dashboard = () => {
                     </div>
                 </Modal>
             )}
+           
         </div>
     );
 };

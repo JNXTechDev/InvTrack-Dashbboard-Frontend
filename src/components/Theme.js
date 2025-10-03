@@ -77,6 +77,39 @@ const lightTheme = createTheme({
         button: { textTransform: "none", fontWeight: 500 },
     },
     shape: { borderRadius: 10 },
+    components: {
+        MuiContainer: {
+            styleOverrides: {
+                root: {
+                    maxWidth: '1400px',
+                    margin: '0 auto',
+                    padding: '2rem',
+                    '@media (min-width: 1200px)': {
+                        padding: '2rem 4rem',
+                    },
+                },
+            },
+        },
+        MuiCard: {
+            styleOverrides: {
+                root: {
+                    borderRadius: '1rem',
+                    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+                    padding: '1.5rem',
+                },
+            },
+        },
+        MuiTableContainer: {
+            styleOverrides: {
+                root: {
+                    borderRadius: '1rem',
+                    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+                    margin: '2rem auto',
+                    maxWidth: '1200px',
+                },
+            },
+        },
+    },
 });
 
 // 🌙 Dark Theme
@@ -103,6 +136,41 @@ const darkTheme = createTheme({
         button: { textTransform: "none", fontWeight: 500 },
     },
     shape: { borderRadius: 10 },
+    components: {
+        MuiContainer: {
+            styleOverrides: {
+                root: {
+                    maxWidth: '1400px',
+                    margin: '0 auto',
+                    padding: '2rem',
+                    '@media (min-width: 1200px)': {
+                        padding: '2rem 4rem',
+                    },
+                },
+            },
+        },
+        MuiCard: {
+            styleOverrides: {
+                root: {
+                    borderRadius: '1rem',
+                    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.2)',
+                    padding: '1.5rem',
+                    backgroundColor: colors.grey[800],
+                },
+            },
+        },
+        MuiTableContainer: {
+            styleOverrides: {
+                root: {
+                    borderRadius: '1rem',
+                    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.2)',
+                    margin: '2rem auto',
+                    maxWidth: '1200px',
+                    backgroundColor: colors.grey[800],
+                },
+            },
+        },
+    },
 });
 
 // ✅ Exports
